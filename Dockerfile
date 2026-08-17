@@ -1,4 +1,5 @@
-# --- Build stage ---
+#Multi stage build
+
 FROM eclipse-temurin:17-jdk-alpine AS build
 WORKDIR /app
 COPY src ./src
@@ -6,7 +7,7 @@ RUN mkdir -p out \
     && javac -d out src/Main.java \
     && cd out && jar cfe app.jar Main *.class
 
-# --- Runtime stage ---
+
 FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
 COPY --from=build /app/out/app.jar ./app.jar
